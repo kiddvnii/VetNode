@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultas veterinarias</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-dark text-white">
+    <main class="container py-4">
+        <div id="mensaje" class="alert d-none"></div>
+        <div class="border border-secondary rounded-4 bg-body-tertiary p-4 mb-3">
+            <h2 id="tituloFormulario" class="h5 fw-bold mb-3">Agregar Consulta</h2>
+            <form id="formularioConsulta">
+                <input type="hidden" id="idConsulta">
+                <div class="row g-2 align-items-center">
+                    <div class="col-12 col-md-2">
+                        <input type="text" id="mascota" class="form-control" placeholder="Nombre mascota" maxlength="100" required>
+                    </div>
+                    <div class="col-12 col-md-3">
+                        <input type="date" id="fecha" class="form-control" required>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <input type="text" id="motivo" class="form-control" placeholder="Motivo de la consulta" maxlength="255" required>
+                    </div>
+                    <div class="col-12 col-md-3 d-flex gap-2">
+                        <button type="submit" id="btnGuardar" class="btn btn-dark rounded-pill btn-sm ">Guardar</button>
+                        <button type="button" id="btnCancelar" class="btn btn-dark rounded-pill  btn-sm ">Cancelar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="table-responsive border border-secondary rounded-4 overflow-hidden">
+            <table class="table table-dark table-striped table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="py-3">Ide</th>
+                        <th class="py-3">Mascota</th>
+                        <th class="py-3">Fecha</th>
+                        <th class="py-3">Motivo</th>
+                        <th class="py-3 text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpoTabla"></tbody>
+            </table>
+        </div>
+        <div id="sinRegistros" class="alert alert-secondary text-center mt-3 d-none">
+            No hay consultas registradas
+        </div>
+        <p class="text-center text-secondary mt-2 mb-0">
+            Clínica veterinaria Todos los gatitos y perritos van al Cielo :(
+        </p>
+    </main>
+    <template id="filaConsultaTemplate">
+        <tr>
+            <td class="consulta-id py-3"></td>
+            <td class="consulta-mascota fw-bold py-3"></td>
+            <td class="consulta-fecha py-3"></td>
+            <td class="consulta-motivo fw-bold py-3"></td>
+            <td class="text-center py-3">
+                <button type="button" class="btn btn-outline-warning btn-sm btn-editar">Editar</button>
+                <button type="button" class="btn btn-outline-danger btn-sm btn-eliminar">Eliminar</button>
+            </td>
+        </tr>
+    </template>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/consultas.js"></script>
+</body>
+</html>
